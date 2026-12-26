@@ -1,0 +1,15 @@
+[package]
+name = "levelspec-engine-acceptance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+levelspec-aml = { path = "../../crates/aml" }
+superspec-engine = { path = "../../compiler/crates/engine" }
+superspec-geometry = { path = "../../node_modules/superspec/crates/geometry" }
+superspec-types = { path = "../../node_modules/superspec/crates/types" }
+
+[lints]
+workspace = true

@@ -49,7 +49,27 @@
     "reconstruct": "node tools/reconstruct.ts",
     "game:export": "node tools/vector-migrate.ts kiln.plan && node tools/game-export.ts maps/vector/maps/hand/kiln.level.svgx --out game/public/maps/kiln",
     "game:dev": "vite --config vite.game.config.ts",
-    "game:build": "vite build --config vite.game.config.ts"
+    "game:build": "vite build --config vite.game.config.ts",
+    "dev:rust": "npm --prefix compiler run dev:rust",
+    "plaza": "vite compiler/editor --host 127.0.0.1 --open /plaza.html",
+    "build:plaza": "node compiler/tools/plaza-generator/build.mjs",
+    "build:viewer:rust": "npm --prefix compiler run build:viewer",
+    "build:rust-ui": "npm --prefix compiler run build:rust-ui",
+    "check:rust": "npm --prefix compiler run check",
+    "test:rust": "npm --prefix compiler run test",
+    "test:rust:packet": "npm --prefix compiler run test:rust:packet",
+    "test:rust:browser": "npm --prefix compiler run test:rust:browser",
+    "test:preview:browser": "npm --prefix compiler run test:preview:browser",
+    "test:export:browser": "npm --prefix compiler run test:export:browser",
+    "test:studio:browser": "npm --prefix compiler run test:studio:browser",
+    "test:engine": "cargo test --locked -p levelspec-engine-acceptance",
+    "engine:verify": "node tools/superspec.mjs verify",
+    "levelspec": "node tools/levelspec.mjs",
+    "studio": "cargo run --locked --release -p levelspec-cli --bin superspec-studio --",
+    "test:assets": "node --test tools/asset-pack/level.test.mjs",
+    "test:assets:browser": "node tools/asset-pack/browser.mjs",
+    "assets:compare": "node tools/asset-pack/compare-delivery.mjs",
+    "test:check": "npm --prefix compiler run test:check"
   },
   "dependencies": {
     "cdt2d": "^1.0.0",
@@ -60,7 +80,10 @@
     "recast-navigation": "^0.43.1",
     "saxes": "^6.0.0",
     "three": "^0.186.0",
-    "xatlas-wasm": "^0.1.3"
+    "xatlas-wasm": "^0.1.3",
+    "@noble/hashes": "^2.4.0",
+    "@superspec/studio": "file:../superspec/studiospec",
+    "superspec": "file:../superspec"
   },
   "devDependencies": {
     "@types/jpeg-js": "^0.3.0",
@@ -71,10 +94,19 @@
     "gltf-validator": "^2.0.0-dev.3.10",
     "playwright": "^1.63.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "meshoptimizer": "^1.1.0",
+    "pngjs": "7.0.0"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
   },
-  "license": "MIT"
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "levelspec": "tools/levelspec.mjs"
+  },
+  "workspaces": [
+    "compiler"
+  ]
 }
